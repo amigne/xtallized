@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="mb-3">Équipements</h1>
+<table class="table table-sm table-striped align-middle">
+  <thead><tr>
+    <th>Tenant</th><th>Nom</th><th>IP</th><th>Vendor</th><th>Dernier poll</th><th>Dernier changement</th>
+  </tr></thead>
+  <tbody>
+  {% for d in devices %}
+    <tr>
+      <td>{{ d.tenant.name }}</td>
+      <td><a href="{% url 'device_detail' d.pk %}">{{ d.name }}</a></td>
+      <td>{{ d.mgmt_ip }}</td>
+      <td>{{ d.get_vendor_display }}</td>
+      <td>{{ d.last_polled_at|default:"—" }}</td>
+      <td>{{ d.last_changed_at|default:"—" }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="6">Aucun équipement pour le moment.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
